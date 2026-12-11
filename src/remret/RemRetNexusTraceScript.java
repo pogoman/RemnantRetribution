@@ -36,6 +36,7 @@ public class RemRetNexusTraceScript implements EveryFrameScript {
 		if (!interval.intervalElapsed()) return;
 
 		if (!RemRetConfig.nexusIntel()) return;
+		if (RemRetRemoval.isActive()) return;
 		if (RemRetNetwork.isNeutralized()) return;
 
 		// free reveal: the player is in a system with a live Nexus

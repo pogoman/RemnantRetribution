@@ -104,5 +104,22 @@ The game itself only needs the built `jars/RemRet.jar`.
 
 ## Save compatibility
 
-Safe to add to an existing save. Removing it from a save that has the crisis
-active will break that save (standard for crisis mods).
+Safe to add to an existing save. To remove it from a save:
+
+1. Turn on **Prepare for Removal** (LunaLib menu, or set
+   `"remret_prepareRemoval": true` in `data/config/settings.json`).
+2. Load the save (or keep playing if already in it) and save again.
+3. Disable the mod. That save now loads without it.
+
+Prepare for Removal strips everything the mod keeps in the save. That includes
+its colony crisis entry and any impending event it rolled, and any retaliation
+strike in progress, which is called off and its fleets removed. It also strips
+Nexus and planetkiller intel, and Gate Control Fragments in your cargo and
+storage. A recon probe in progress carries on as a plain vanilla raid. Gates
+already repaired stay repaired, and a planetkiller you hold stays (it is a
+vanilla item). Grudge and kill counts stay in the save as plain values, so
+reinstalling picks up where you left off. While the setting is on, the mod is
+dormant.
+
+Without that step, removing the mod from a save that has the crisis active
+breaks the save.

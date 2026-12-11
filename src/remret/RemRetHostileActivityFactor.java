@@ -351,6 +351,7 @@ public class RemRetHostileActivityFactor extends BaseHostileActivityFactor imple
 	}
 
 	public boolean fireEvent(HostileActivityEventIntel intel, EventStageData stage) {
+		if (RemRetRemoval.isActive()) return false; // being stripped from the save
 		MarketAPI target = null;
 		if (stage.rollData instanceof HAERandomEventData &&
 				((HAERandomEventData) stage.rollData).custom instanceof MarketAPI) {
@@ -624,6 +625,7 @@ public class RemRetHostileActivityFactor extends BaseHostileActivityFactor imple
 	@Override
 	public void advance(float amount) {
 		super.advance(amount);
+		if (RemRetRemoval.isActive()) return; // about to be purged; launch nothing
 
 		// the last Nexus just died: launch the final convergence directly,
 		// without waiting for the crisis bar

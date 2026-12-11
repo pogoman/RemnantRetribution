@@ -42,6 +42,20 @@ public class RemRetModPlugin extends BaseModPlugin {
 		}
 
 		// opt-in debug/testing actions (grant colony, inject grudge)
-		RemRetDebug.runOnGameLoad();
+		if (!RemRetRemoval.isActive()) {
+			RemRetDebug.runOnGameLoad();
+		}
+
+		// "prepare for removal": strips the mod's objects from the save while on
+		Global.getSector().addTransientScript(new RemRetRemoval());
+	}
+
+	@Override
+	public void beforeGameSave() {
+		// last pass right before writing, so the save never holds a remret
+		// class while removal is on - whatever happened since the last sweep
+		if (RemRetRemoval.isActive()) {
+			RemRetRemoval.purge();
+		}
 	}
 }

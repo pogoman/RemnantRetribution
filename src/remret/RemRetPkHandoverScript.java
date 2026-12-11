@@ -30,6 +30,8 @@ public class RemRetPkHandoverScript implements EveryFrameScript {
 		interval.advance(days);
 		if (!interval.intervalElapsed()) return;
 
+		if (RemRetRemoval.isActive()) return; // purge sweeps the intel itself
+
 		RemRetPkHandoverIntel existing = getIntel();
 
 		if (!RemRetConfig.pkHandover()

@@ -28,6 +28,7 @@ public class RemRetKillTracker extends BaseCampaignEventListener {
 	@Override
 	public void reportBattleFinished(CampaignFleetAPI primaryWinner, BattleAPI battle) {
 		if (battle == null || !battle.isPlayerInvolved()) return;
+		if (RemRetRemoval.isActive()) return; // dormant while being removed
 		if (RemRetNetwork.isNeutralized()) return; // the war is over
 
 		int points = 0;       // all kills -> long-term grudge
@@ -108,6 +109,7 @@ public class RemRetKillTracker extends BaseCampaignEventListener {
 	@Override
 	public void reportEncounterLootGenerated(FleetEncounterContextPlugin plugin, CargoAPI loot) {
 		if (plugin == null || plugin.getBattle() == null) return;
+		if (RemRetRemoval.isActive()) return; // no fragments while being removed
 
 		BattleAPI battle = plugin.getBattle();
 		if (!battle.isPlayerInvolved()) return;

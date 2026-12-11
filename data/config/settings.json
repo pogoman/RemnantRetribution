@@ -62,6 +62,10 @@
 
 
 
+	# Set true, load the save, save again: the save no longer needs this mod
+	# (crisis entry, active strike, intel and gate fragments are stripped)
+	"remret_prepareRemoval": false,
+
 	# Debug (fallback values when LunaLib is not enabled)
 	"remret_debugLogging": false,
 	"remret_debugGrantColony": false,

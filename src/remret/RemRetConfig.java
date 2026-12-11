@@ -106,6 +106,11 @@ public class RemRetConfig {
 	public static boolean pkDrop()        { return b("remret_pkDrop", true); }
 	public static boolean pkHandover()    { return b("remret_pkHandover", true); }
 
+	// ---- removal ----
+
+	/** "Prepare for removal": strip everything from the save and stay dormant. */
+	public static boolean prepareRemoval() { return b("remret_prepareRemoval", false); }
+
 	// ---- debug ----
 
 	public static boolean debugLogging()     { return b("remret_debugLogging", false); }

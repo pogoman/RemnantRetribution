@@ -16,6 +16,7 @@ public class RemRetSetupListener implements ColonyCrisesSetupListener {
 
 	public static void addToIntel(HostileActivityEventIntel intel) {
 		if (intel == null) return;
+		if (RemRetRemoval.isActive()) return; // being stripped from this save
 		if (RemRetNetwork.isNeutralized()) return; // the war is over, permanently
 		if (intel.getActivityOfClass(RemRetHostileActivityFactor.class) != null) return;
 
